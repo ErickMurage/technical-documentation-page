@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Technical documentation page for TaskFlow API">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="styles.css">
+        <title>Technical Documentation Page</title>
+    </head>
+    <body>
+        <header id="main-header">
+            <h1>TaskFlow API Documentation</h1>
+        </header>
+        <main id="main-doc">
+            <nav id="navbar">
+                <header>
+                    <h2>Navigation</h2>
+                </header>
+                <ul>
+                    <a class="nav-link" href="#Introduction"><li>Introduction</li></a>
+                    <a class="nav-link" href="#Getting_Started"><li>Getting Started</li></a>
+                    <a class="nav-link" href="#Creating_a_Task"><li>Creating a Task</li></a>
+                    <a class="nav-link" href="#Retrieving_Tasks"><li>Retrieving Tasks</li></a>
+                    <a class="nav-link" href="#Updating_a_Task"><li>Updating a Task</li></a>
+                    <a class="nav-link" href="#Deleting_a_Task"><li>Deleting a Task</li></a>
+                    <a class="nav-link" href="#Error_Handling"><li>Error Handling</li></a>
+                    <a class="nav-link" href="#Authentication"><li>Authentication</li></a>
+                    <a class="nav-link" href="#Rate_Limits"><li>Rate Limits</li></a>
+                    <a class="nav-link" href="#Recommended_Workflow"><li>Recommended Workflow</li></a>
+                    <a class="nav-link" href="#Example_Application"><li>Example Application</li></a>
+                    <a class="nav-link" href="#Best_Practices"><li>Best Practices</li></a>
+                    <a class="nav-link" href="#Conclusion"><li>Conclusion</li></a>
+                </ul>
+            </nav>
+            <section class="main-section" id="Introduction">
+                <header><h2>Introduction</h2></header>
+                <p>The TaskFlow API provides a collection of HTTP endpoints for managing tasks. Each task contains information such as a title, description, completion status, and creation date.</p>
+                <p>The API follows REST conventions and uses JSON for both requests and responses. Clients communicate with the API using standard HTTP methods such as <span>GET</span>, <span>POST</span>, <span>PUT</span>, and <span>DELETE</span>.</p>
+                <p>The base URL for the API is:</p>
+                <pre><code>
+    https://api.example.com/v1
+                </code></pre>
+                <p>All requests should include the appropriate <span>Content-Type</span> header when sending JSON data.</p>
+            </section>
+            <section class="main-section" id="Getting_Started">
+                <header>
+                    <h2>Getting Started</h2>
+                </header>
+                <p>
+                    Before using the API, you need to obtain an API key. The API key identifies your application and allows the server to authenticate your requests.
+                </p>
+                <p>
+                    Once you have received your API key, include it in the Authorization header of every request.
+                </p>
+                <pre><code>
+    Authorization: Bearer YOUR_API_KEY
+                    </code></pre>
+                <p>
+                    For example, a basic request to retrieve your tasks might look like this:
+                </p>
+                <pre>
+                    <code>
+    curl https://api.example.com/v1/tasks \
+    -H "Authorization: Bearer YOUR_API_KEY"
+                </code></pre>
+                <p>
+                    If the request is successful, the server returns a JSON response containing an array of tasks.
+                </p>
+                <pre><code>
+    {
+        "tasks": [
+            {
+                "id": 1,
+                "title": "Learn HTML",
+                "completed": true
+                 },
+                {
+                "id": 2,
+                "title": "Practice CSS",
+                "completed": false
+                }
+            ]
+    }
+                    </code></pre>
+            </section>
+            <section class="main-section" id="Creating_a_Task">
+                <header>
+                    <h2>Creating a Task</h2>
+                </header>
+                <p>You can create a new task by sending a <span>POST</span> request to the <span>/tasks</span> endpoint. The request body must contain a title. A description is optional.</p>
+                <pre>
+                    <code>
+    curl -X POST https://api.example.com/v1/tasks \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{"title":"Learn JavaScript","description":"Study functions and arrays"}'
+                    </code></pre>
+                <p>
+                    A successful request returns newly created task together with its unique ID.
+                </p>
+                <pre>
+                    <code>
+    {
+        "id": 3,
+        "title": "Learn JavaScript",
+        "description": "Study functions and arrays",
+        "completed": false
+    }
+                    </code></pre>
+                <p>
+                    The server automatically assigns an ID and records the date and time when the task was created. You should not include these properties when creating a new task.
+                </p>
+            </section>
+            <section class="main-section" id="Retrieving_Tasks">
+                <header>
+                    <h2>Retrieving Tasks</h2>
+                </header>
+                <p>The <span>GET /tasks</span> endpoint returns all tasks associated with your account.</p>
+                <pre>
+                    <code>
+    JavaScript
+    fetch("https://api.example.com/v1/tasks", {
+        method: "GET",
+        headers: {
+            "Authorization": "Bearer YOUR_API_KEY"
+        }
+    });
+                    </code></pre>
+                <p>You can also retrieve an individual task by including its ID in the URL.</p>
+                <pre>
+                    <code>
+    GET /v1/tasks/3
+                    </code>
+                </pre>
+                <p>
+                    For example, the response might look like this:
+                </p>
+                <pre>
+                    <code>
+    JSON
+    {
+        "id": 3,
+        "title": "Learn JavaScript",
+        "description": "Study functions and arrays",
+        "completed": false
+    }
+                    </code></pre>
+                <p>
+                    If the requested task does not exist, the server returns a <span>404 Not Found</span> response.
+                </p>
+            </section>
+            <section class="main-section" id="Updating_a_Task">
+                <header>
+                    <h2>Updating a Task</h2>
+                </header>
+                <p>
+                    To update an existing task, send a <span>PUT</span> request to the task's URL. You can update one or more of the task's editable properties.
+                </p>
+                <pre>
+                    <code>
+    Bash
+    curl -X PUT https://api.example.com/v1/tasks/3 \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{"completed":true}'
+                    </code></pre>
+                <p>The server returns the updated task:</p>
+                <pre>
+                    <code>
+    JSON
+    {
+        "id": 3,
+        "title": "Learn JavaScript",
+        "description": "Study functions and arrays",
+        "completed": true
+    }
+                    </code></pre>
+                <p>
+                   A task can be marked as completed by setting completed to <span>true</span>. To mark it as incomplete again, set the value to <span>false</span>. 
+                </p>
+            </section>
+            <section class="main-section" id="Deleting_a_Task">
+                <header>
+                    <h2>Deleting a Task</h2>
+                </header>
+                <p>Tasks can be permanently removed using the <span>DELETE</span> method.</p>
+                <pre>
+                    <code>
+    curl -X DELETE https://api.example.com/v1/tasks/3 \
+    -H "Authorization: Bearer YOUR_API_KEY"
+                    </code></pre>
+                <p>
+                    A successful deletion returns a <span>204 No Content</span> response. Because the task has been permanently deleted, subsequent requests for the same task ID will return a <span>404</span> response.
+                </p>
+                <p>Use deletion carefully because deleted tasks cannot be recovered.</p>
+            </section>
+            <section class="main-section" id="Error_Handling">
+                <header>
+                    <h2>Error Handling</h2>
+                </header>
+                <p>The API uses standard HTTP status codes to indicate whether a request was successful</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Status Code</th>
+                            <th>Meaning</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span>200</span></td>
+                            <td>Request was successful</td>
+                        </tr>
+                        <tr>
+                            <td><span>201</span></td>
+                            <td>Resource was successfully created</td>
+                        </tr>
+                        <tr>
+                            <td><span>204</span></td>
+                            <td>Request succeeded with no response body</td>
+                        </tr>
+                        <tr>
+                            <td><span>400</span></td>
+                            <td>The request contained invalid data</td>
+                        </tr>
+                        <tr>
+                            <td><span>401</span></td>
+                            <td>Authentication failed</td>
+                        </tr>
+                        <tr>
+                            <td><span>404</span></td>
+                            <td>The request resource could not be found</td>
+                        </tr>
+                        <tr>
+                            <td><span>500</span></td>
+                            <td>An unexpected server error occured</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>When an error occurs, the server returns a JSON object containing information about the problem.</p>
+                <pre>
+                    <code>
+    JSON
+    {
+        "error": {
+            "code": "INVALID_REQUEST",
+            "message": "The title field is required."
+        }
+    }
+                    </code></pre>
+                <p>Applications should check the HTTP status code before attempting to process the response. This makes it easier to distinguish successful responses from errors.</p>
+            </section>
+            <section class="main-section" id="Authentication">
+                <header>
+                    <h2>Authentication</h2>
+                </header>
+                <p>
+                    TaskFlow uses bearer-token authentication. Your API key should be treated as confidential information and should not be included directly in publicly accessible source code.
+                </p>
+                <p>
+                    For example, instead of writing the key directly into a JavaScript file, store it in an environment variable:
+                </p>
+                <pre>
+                    <code>
+    JavaScript
+    const apiKey = process.env.TASKFLOW_API_KEY;
+    fetch("https://api.example.com/v1/tasks", {
+    headers: {
+        "Authorization": `Bearer ${apiKey}`
+    }
+    });
+                    </code></pre>
+                <p>Never commit API keys, passwords, or other credentials to a public Git repository</p>
+            </section>
+            <section class="main-section" id="Rate_Limits">
+                <header>
+                    <h2>Rate Limits</h2>
+                </header>
+                <p>
+                    To protect the service from excessive traffic, the API limits the number of requests that an application can make during a given period.
+                </p>
+                <p>
+                    The default limit is <b>100 requests per minute</b>. When an application exceeds this limit, the API returns a <span>429 Too Many Requests</span> response.
+                </p>
+                <p>
+                    Applications that receive a <span>429</span> response should wait before attempting another request.
+                </p>
+                <pre>
+                    <code>
+    JavaScript
+    async function wait(milliseconds) {
+        return new Promise(resolve =&gt; setTimeout(resolve, milliseconds));
+        }
+    await wait(5000);
+                    </code></pre>
+                <p>For applications that need to make many requests, consider implementing a queue or another form of rate-limit management.</p>
+            </section>
+            <section class="main-section" id="Recommended_Workflow">
+                <header>
+                    <h2>Recommended Workflow</h2>
+                </header>
+                <p>A typical application using the TaskFlow API might follow these steps:</p>
+                <ol type="1">
+                    <li>Obtain an API key.</li>
+                    <li>Store the API key securely.</li>
+                    <li>Send a <span>GET</span> request to retrieve existing tasks.</li>
+                    <li>Use <span>POST</span> to create new tasks.</li>
+                    <li>Use <span>PUT</span> to update existing tasks.</li>
+                    <li>Use <span>DELETE</span> when a task is no longer needed.</li>
+                    <li>Check HTTP status codes and handle errors appropriately.</li>
+                </ol>
+                <p>Keeping API requests separate from your user-interface code can make an application easier to maintain.</p>
+            </section>
+            <section class="main-section" id="Example_Application">
+                <header>
+                    <h2>Example Application</h2>
+                </header>
+                <p>The following example demonstrates a simple function that retrieves tasks from the API and displays them in the console.</p>
+                <pre>
+                    <code>
+    JavaScript
+    async function getTasks() {
+    const response = await fetch(
+        "https://api.example.com/v1/tasks",
+        {
+        headers: {
+            "Authorization": "Bearer YOUR_API_KEY"
+        }
+        }
+    );
+    if (!response.ok) {
+        throw new Error(`Request failed: ${response.status}`);
+    }
+    const data = await response.json();
+    console.log(data.tasks);
+    }
+    getTasks();
+                    </code></pre>
+                <p>The <span>async</span> and <span>await</span> keywords allow the function to wait for the server's response without blocking the rest of the application.</p>
+            </section>
+            <section class="main-section" id="Best_Practices">
+                <header>
+                    <h2>Best Practices</h2>
+                </header>
+                <p>When working with the TaskFlow API, keep the following recommendations in mind:</p>
+                <ul>
+                    <li>Keep your API key private.</li>
+                    <li>Always check HTTP response status codes.</li>
+                    <li>Validate data before sending it to the server.</li>
+                    <li>Handle newtwork errors gracefully.</li>
+                    <li>Avoid making unnecessary requests.</li>
+                    <li>Respect the API's rate limits.</li>
+                    <li>Use descriptive task titles.</li>
+                    <li>Keep your client-side API code organized.</li>
+                </ul>
+                <p>For larger applications, you may also want to create a dedicated API module responsible for communicating with the server.</p>
+            </section>
+            <section class="main-section" id="Conclusion">
+                <header>
+                    <h2>Conclusion</h2>
+                </header>
+                <p>The TaskFlow API provides a simple interface for managing tasks through HTTP requests. By understanding the basic REST operations, <span>GET</span>, <span>POST</span>, <span>PUT</span>, and <span>DELETE</span>, you can build applications that communicate with the service.</p>
+                <p>This documentation covers the fundamental operations required to create a client application. More advanced applications could build on these concepts by adding filtering, pagination, authentication management, and automatic retry logic.</p>
+                
+            </section>
+            <footer>
+                <h2>Reference</h2>
+                <p>All the documentation in this page is taken from <a href="https://docs.openstack.org/taskflow/latest/">Openstack</a>.</p>
+            </footer>
+        </main>
+        
+    </body>
+</html>

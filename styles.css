@@ -1,0 +1,133 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+body {
+    font-family: Lato, Arial, Helvetica, sans-serif;
+    width: 100%;
+    background-color: whitesmoke;
+}
+#main-header {
+    width: 100%;
+    margin: 0 auto;
+    text-align: center;
+    padding: 20px;
+}
+#main-header h1{
+    font-weight: 600;
+}
+#main-doc {
+    width: 100%;
+    padding: 20px;
+    margin: 0 auto;
+    text-align: center;
+}
+#navbar {
+    width: 100%;
+    height: 150px;
+    background-color: whitesmoke;
+    overflow-y: scroll;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+#navbar h2 {
+    box-shadow: 0 0 3px rgb(44, 46, 46);
+    padding: 10px 0;
+}
+#navbar ul li {
+    list-style: none;
+    line-height: 1.5rem;
+    border-bottom: 1px solid #d9d7ce;
+    padding: 7px 0;
+    font-size: 1.05rem;
+}
+#navbar ul a {
+    text-decoration: none;
+    color: rgb(44, 46, 46);
+}
+#navbar ul a:hover {
+    cursor: pointer;
+}
+.main-section {
+    width: 100%;
+    margin: 70px auto;
+    text-align: left;
+    padding: 0 20px;
+}
+.main-section header h2 {
+    margin-bottom: 20px;
+}
+.main-section p {
+    margin: 10px 0;
+    line-height: 1.5rem;
+}
+pre {
+    width: 100%;
+    overflow-x: auto;
+    background-color: rgb(225, 227, 230);
+    border-radius: 10px;
+}
+span {
+    background-color: rgb(214, 211, 211);
+    width: auto;
+    height: auto;
+    padding: 2px 5px;
+    border-radius: 3px;
+}
+table {
+    border-collapse: collapse;
+}
+thead th {
+    padding: 5px 10px;
+}
+tbody tr td {
+    padding: 5px 10px;
+}
+.main-section ol li,
+.main-section ul li {
+    list-style-position: inside;
+    line-height: 1.5rem;
+    margin-left: 20px;
+}
+footer {
+    width: 100%;
+    height: 70px;
+    padding: 20px 0;
+    text-align: left;
+    padding: 0 20px;
+}
+footer h2 {
+    margin-bottom: 10px;
+}
+footer p {
+    padding-bottom: 20px;
+}
+/*Styles for larger screens*/
+@media screen and (min-width: 768px) {
+    #main-header {
+        width: 70%;
+        position: absolute;
+        left: calc(30% - 10px);
+    }
+    #navbar {
+        width: 30%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        background-color: whitesmoke;
+        box-shadow: 0 0 5px rgb(44, 46, 46);
+    }
+    #navbar h2 {
+        margin-bottom: 10px;
+    }
+    #main-doc {
+        width: calc(70% - 40px);
+        position: absolute;
+        left: calc(30% + 20px);
+        margin-top: 30px;
+    }
+}
